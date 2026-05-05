@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Pot Stories</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background:#0f0f1a;
+    color:white;
+}
+
+/* HEADER */
+header{
+    background:#12122a;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+nav a{
+    margin:0 12px;
+    cursor:pointer;
+    text-decoration:none;
+    color:white;
+    font-weight:500;
+}
+
+nav a:hover{
+    color:#ff4da6;
+}
+
+.page{
+    display:none;
+    padding:50px;
+}
+
+.active{
+    display:block;
+}
+
+/* HERO */
+.hero{
+    text-align:center;
+    padding:90px 20px;
+    background:linear-gradient(135deg,#6a00ff,#ff4da6);
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:25px;
+}
+
+/* CARD */
+.card{
+    background:#1a1a2e;
+    padding:15px;
+    border-radius:10px;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card img{
+    width:100%;
+    border-radius:8px;
+}
+
+/* BOTONES */
+button{
+    background:#ff4da6;
+    border:none;
+    padding:10px;
+    color:white;
+    cursor:pointer;
+    border-radius:5px;
+    margin-top:10px;
+}
+
+/* BADGE */
+.badge{
+    background:#ff4da6;
+    padding:4px 8px;
+    font-size:12px;
+    border-radius:5px;
+}
+
+/* FILTROS */
+.filters{
+    margin:20px 0;
+}
+
+/* FORM */
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:none;
+    border-radius:5px;
+}
+
+/* FOOTER */
+footer{
+    background:#0a0a14;
+    padding:20px;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Sweet Pot Stories</h2>
+    <nav>
+        <a onclick="show('inicio')">Inicio</a>
+        <a onclick="show('nosotros')">Nosotros</a>
+        <a onclick="show('servicios')">Servicios</a>
+        <a onclick="show('catalogo')">Catálogo</a>
+        <a onclick="show('contacto')">Contacto</a>
+    </nav>
+</header>
+
+<!-- INICIO -->
+<div id="inicio" class="page active">
+    <div class="hero">
+        <h1>Tu tienda especializada en manga, manhwa y manhua</h1>
+        <p>Explora historias únicas y coleccionables exclusivos</p>
+        <button onclick="show('catalogo')">Explorar catálogo</button>
+    </div>
+
+    <h2>¿Quiénes somos?</h2>
+    <p>Somos una empresa enfocada en ofrecer contenido asiático de calidad, conectando a los fans con sus historias favoritas.</p>
+
+    <h2>Beneficios</h2>
+    <div class="grid">
+        <div class="card">✔ Envíos rápidos</div>
+        <div class="card">✔ Atención personalizada</div>
+        <div class="card">✔ Productos originales</div>
+    </div>
+</div>
+
+<!-- NOSOTROS -->
+<div id="nosotros" class="page">
+    <h1>Sobre la empresa</h1>
+    <p>Sweet Pot Stories es una marca enfocada en la distribución de contenido asiático con altos estándares de calidad.</p>
+
+    <h2>Misión</h2>
+    <p>Brindar acceso fácil a productos de calidad.</p>
+
+    <h2>Visión</h2>
+    <p>Ser referente en el mercado digital.</p>
+
+    <h2>Valores</h2>
+    <p>Innovación, confianza, compromiso.</p>
+</div>
+
+<!-- SERVICIOS -->
+<div id="servicios" class="page">
+    <h1>Servicios</h1>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Venta de productos</h3>
+            <p>Amplio catálogo actualizado.</p>
+        </div>
+
+        <div class="card">
+            <h3>Atención personalizada</h3>
+            <p>Soporte por WhatsApp.</p>
+        </div>
+
+        <div class="card">
+            <h3>Recomendaciones</h3>
+            <p>Contenido basado en tendencias.</p>
+        </div>
+    </div>
+</div>
+
+<!-- CATALOGO -->
+<div id="catalogo" class="page">
+    <h1>Catálogo</h1>
+
+    <div class="filters">
+        <button>Todos</button>
+        <button>Manhwa</button>
+        <button>Manga</button>
+        <button>Ofertas</button>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <img src="https://via.placeholder.com/200x250">
+            <h3>Solo Leveling</h3>
+            <span class="badge">Popular</span>
+            <p>$250</p>
+            <button onclick="verProducto('Solo Leveling',250)">Comprar</button>
+        </div>
+
+        <div class="card">
+            <img src="https://via.placeholder.com/200x250">
+            <h3>Blue Lock</h3>
+            <span class="badge">Tendencia</span>
+            <p>$200</p>
+            <button onclick="verProducto('Blue Lock',200)">Comprar</button>
+        </div>
+
+        <div class="card">
+            <img src="https://via.placeholder.com/200x250">
+            <h3>Jinx</h3>
+            <span class="badge">Nuevo</span>
+            <p>$300</p>
+            <button onclick="verProducto('Jinx',300)">Comprar</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- PRODUCTO -->
+<div id="producto" class="page">
+    <h1 id="nombre"></h1>
+    <p id="precio"></p>
+    <p>Producto destacado con excelente calidad.</p>
+    <button onclick="show('checkout')">Comprar ahora</button>
+</div>
+
+<!-- CHECKOUT -->
+<div id="checkout" class="page">
+    <h1>Finalizar compra</h1>
+    <input placeholder="Nombre">
+    <input placeholder="Dirección">
+    <input placeholder="Teléfono">
+    <button onclick="alert('Compra confirmada')">Confirmar</button>
+</div>
+
+<!-- CONTACTO -->
+<div id="contacto" class="page">
+    <h1>Contacto</h1>
+    <p>WhatsApp: 123456789</p>
+    <p>Email: contacto@sweetpot.com</p>
+</div>
+
+<footer>
+    <p>© 2026 Sweet Pot Stories</p>
+</footer>
+
+<script>
+function show(id){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function verProducto(nombre, precio){
+    show('producto');
+    document.getElementById('nombre').innerText = nombre;
+    document.getElementById('precio').innerText = "$"+precio;
+}
+</script>
+
+</body>
+</html>
